@@ -1,3 +1,21 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>现场简报编辑台</title></head>
-<body><nav><a href="/">返回工作台</a></nav><main><h1>现场简报编辑台</h1><label>简报正文<textarea id="draft"></textarea></label><button id="save">保存简报</button><article id="published" aria-label="已发布简报"></article></main><script type="module" src="./desk.js"></script></body></html>
+<body><nav><a href="/">返回工作台</a> · <a href="/reader.html">读者视图</a></nav><main>
+  <h1>现场简报编辑台</h1>
+  <p id="status" role="status"></p>
+  <section class="editor">
+    <label>简报正文（公开内容，仅保留段落、加粗、强调与换行）<textarea id="draft"></textarea></label>
+    <label>内部附注（仅供编辑台恢复，不会出现在读者视图）<textarea id="internal-note"></textarea></label>
+    <div class="actions">
+      <button id="save">保存简报</button>
+      <button id="confirm-handover" hidden>确认并接续交班草稿</button>
+    </div>
+  </section>
+  <section class="handover" id="handover-panel" hidden>
+    <h2>交班记录</h2>
+    <p id="handover-meta"></p>
+    <article id="handover-preview" aria-label="交班草稿预览"></article>
+  </section>
+  <h2>当前读者可见简报</h2>
+  <article id="published" aria-label="已发布简报"></article>
+</main><script type="module" src="./desk.js"></script></body></html>
